@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد | استمارة التسجيل</title>
+</head>
+<body>
+
+    <h1 id="top">استمارة تسجيل مستخدم جديد</h1>
+    <p>يرجى تعبئة جميع البيانات المطلوبة بدقة. الحقول المعلّمة بـ <strong>*</strong> إجبارية.</p>
+
+    <hr>
+
+    <form action="thanks.html" method="GET">
+
+        <!-- المجموعة الأولى: بيانات الحساب الأساسية -->
+        <fieldset>
+            <legend>بيانات الحساب</legend>
+
+            <p>
+                <label for="fullName">الاسم الكامل *</label><br>
+                <input type="text" id="fullName" name="fullName"
+                    placeholder="أدخل اسمك الكامل"
+                    required minlength="3" maxlength="50" autofocus>
+            </p>
+
+            <p>
+                <label for="username">اسم المستخدم *</label><br>
+                <input type="text" id="username" name="username" dir="ltr"
+                    placeholder="huda_2026"
+                    required minlength="4" maxlength="20"
+                    pattern="[a-zA-Z0-9_]+"
+                    title="يُسمح بالحروف الإنجليزية والأرقام والشرطة السفلية (_) فقط">
+            </p>
+
+            <p>
+                <label for="email">البريد الإلكتروني *</label><br>
+                <input type="email" id="email" name="email" dir="ltr"
+                    placeholder="name@example.com" required>
+            </p>
+
+            <p>
+                <label for="password">كلمة المرور *</label><br>
+                <input type="password" id="password" name="password" dir="ltr"
+                    placeholder="8 أحرف أو أكثر"
+                    required minlength="8" maxlength="32">
+            </p>
+        </fieldset>
+
+        <!-- المجموعة الثانية: البيانات الشخصية -->
+        <fieldset>
+            <legend>البيانات الشخصية</legend>
+
+            <p>
+                <label for="phone">رقم الجوال *</label><br>
+                <input type="tel" id="phone" name="phone" dir="ltr"
+                    placeholder="059-123-4567"
+                    required pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                    title="الصيغة المطلوبة: 059-123-4567">
+            </p>
+
+            <p>
+                <label for="birthDate">تاريخ الميلاد *</label><br>
+                <input type="date" id="birthDate" name="birthDate"
+                    min="1985-01-01" max="2010-12-31" required>
+            </p>
+
+            <p>
+                <label for="country">الدولة / المدينة *</label><br>
+                <select id="country" name="country" required>
+                    <option value="">-- اختر المدينة --</option>
+                    <optgroup label="فلسطين">
+                        <option value="gaza">غزة</option>
+                        <option value="ramallah">رام الله</option>
+                        <option value="nablus">نابلس</option>
+                        <option value="hebron">الخليل</option>
+                    </optgroup>
+                    <optgroup label="دول أخرى">
+                        <option value="jordan">الأردن</option>
+                        <option value="egypt">مصر</option>
+                        <option value="other">دولة أخرى</option>
+                    </optgroup>
+                </select>
+            </p>
+
+            <fieldset>
+                <legend>الجنس *</legend>
+                <input type="radio" id="female" name="gender" value="female" required>
+                <label for="female">أنثى</label>
+                <input type="radio" id="male" name="gender" value="male">
+                <label for="male">ذكر</label>
+            </fieldset>
+        </fieldset>
+
+        <!-- المجموعة الثالثة: الاهتمامات والتفضيلات -->
+        <fieldset>
+            <legend>الاهتمامات والتفضيلات</legend>
+
+            <fieldset>
+                <legend>المجالات التي تهتم بها</legend>
+                <label><input type="checkbox" name="interests" value="web" checked> تطوير مواقع الويب</label><br>
+                <label><input type="checkbox" name="interests" value="mobile"> تطوير تطبيقات الجوال</label><br>
+                <label><input type="checkbox" name="interests" value="ai"> الذكاء الاصطناعي وتعلم الآلة</label><br>
+                <label><input type="checkbox" name="interests" value="uiux"> تصميم واجهات المستخدم (UI/UX)</label>
+            </fieldset>
+
+            <p>
+                <label for="experience">مستوى الخبرة في البرمجة (من 1 إلى 10)</label><br>
+                <input type="range" id="experience" name="experience" min="1" max="10" step="1" value="5">
+            </p>
+
+            <p>
+                <label for="avatar">الصورة الشخصية (اختياري)</label><br>
+                <input type="file" id="avatar" name="avatar" accept="image/*">
+            </p>
+        </fieldset>
+
+        <!-- المجموعة الرابعة: نبذة إضافية والموافقة -->
+        <fieldset>
+            <legend>معلومات إضافية</legend>
+
+            <p>
+                <label for="bio">نبذة تعريفية عنك *</label><br>
+                <textarea id="bio" name="bio" rows="4" cols="50"
+                    placeholder="اكتب نبذة مختصرة لا تقل عن 20 حرفًا..."
+                    required minlength="20" maxlength="300"></textarea>
+            </p>
+
+            <p>
+                <input type="checkbox" id="terms" name="terms" value="accepted" required>
+                <label for="terms">أوافق على الشروط والأحكام وسياسة الخصوصية *</label>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">إنشاء الحساب</button>
+            <button type="reset">مسح البيانات</button>
+        </p>
+
+    </form>
+
+    <hr>
+
+    <p><small>جميع الحقوق محفوظة &copy; 2026</small></p>
+    <p><a href="#top">العودة إلى الأعلى</a></p>
+
+</body>
+</html>
